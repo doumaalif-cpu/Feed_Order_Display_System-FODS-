@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FODS - Packing Table</title>
+  <link rel="stylesheet" href="table3.css">
+</head>
+<body>
+  <a href="MainPage.html" class="back-btn">Back to Main Page</a>
+
+  <div id="notificationDropdown3" class="notification-dropdown"></div>
+  <button id="notificationBtn3" class="notification-btn">
+  🔔 Notifications <span class="badge" id="notifCount3">0</span>
+    </button>
+    <ul id="notifDropdown3" class="dropdown-content"></ul>
+
+  <!-- ================================
+     MINI REFERENCE TABLE (BOTTOM RIGHT)
+================================== -->
+<div class="mini-reference">
+  <div class="mini-title">Reference</div>
+  <table class="mini-table">
+    <thead>
+      <tr>
+        <th>Number Plate</th>
+        <th>ETA</th>
+        <th>Status</th>
+        <th>ETF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="np-early">Lorry Arrive Early</td>
+        <td class="eta-normal">No Edit</td>
+        <td class="st-planning">Planning</td>
+        <td class="etf-prod">Production Estimate</td>
+      </tr>
+      <tr>
+        <td class="np-late">Lorry Arrive Late</td>
+        <td class="eta-edit">Edit Date/Time</td>
+        <td class="st-preparing">Preparing</td>
+        <td class="etf-feed">Feed Finish</td>
+      </tr>
+      <tr>
+        <td class="np-delay">Lorry Delay</td>
+        <td></td>
+        <td class="st-ready">Ready</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td class="st-complete">Complete</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td class="st-delayed">Delayed</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <div class="container">
+    <h1>Data Table Packing</h1>
+
+        <!-- 🔹 Select Day -->
+    <div class="date-filter">
+      <label for="selectDay">Select Day:</label>
+      <input type="date" id="selectDay">
+      <button id="resetDay" class="reset-btn">Reset</button>
+    </div>
+
+    <div class="tables-container">
+      <!-- Bulk Orders -->
+      <div class="table-section">
+        <div class="section-header"><h3>Bulk Orders</h3></div>
+        <div class="table-container">
+          <table id="bulkTable">
+            <thead>
+              <tr>
+                <th>Number Plate</th>
+                <th>Feed Code</th>
+                <th>Quantity (Ton)</th>
+                <th>ETA</th>
+                <th>Production Status</th>
+                <th>Packing Status</th>
+                <th>Loading Area</th>
+                <th>Bin</th>
+                <th>Loading Time</th>
+                <th>Set Loading Time</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bag Orders -->
+      <div class="table-section">
+        <div class="section-header"><h3>Bag Orders</h3></div>
+        <div class="table-container">
+          <table id="bagTable">
+            <thead>
+              <tr>
+                <th>Number Plate</th>
+                <th>Feed Code</th>
+                <th>Quantity (Bag)</th>
+                <th>ETA</th>
+                <th>Production Status</th>
+                <th>Packing Status</th>
+                <th>Loading Area</th>
+                <th>Bin</th>
+                <th>Loading Time</th>
+                <th>Set Loading Time</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="table3.js"></script>
+</body>
+</html>

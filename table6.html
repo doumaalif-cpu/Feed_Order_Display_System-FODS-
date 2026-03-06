@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FODS - Weight Bridge</title>
+  <link rel="stylesheet" href="table6.css">
+</head>
+<body>
+  <a href="MainPage.html" class="back-btn">Back to Suggestion Page</a>
+
+  <div class="container">
+    <h1>Data Table Weight Bridge</h1>
+
+        <!-- 🔹 Select Day -->
+    <div class="date-filter">
+      <label for="selectDay">Select Day:</label>
+      <input type="date" id="selectDay">
+      <button id="resetDay" class="reset-btn">Reset</button>
+    </div>
+
+    <div class="tables-container">
+      <!-- Bulk Table -->
+      <div class="table-section">
+        <div class="section-header">
+          <h3>Bulk Orders</h3>
+        </div>
+        <div class="table-container">
+          <table id="bulkTable">
+            <thead>
+              <tr>
+                <th>Number Plate</th>
+                <th>Feed Code</th>
+                <th>Quantity (Ton)</th>
+                <th>ETA</th>
+                <th>Status</th>
+                <th>Actual Arrival Time</th>
+                <th>Actual Departure Time</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bag Table -->
+      <div class="table-section">
+        <div class="section-header">
+          <h3>Bag Orders</h3>
+        </div>
+        <div class="table-container">
+          <table id="bagTable">
+            <thead>
+              <tr>
+                <th>Number Plate</th>
+                <th>Feed Code</th>
+                <th>Quantity (Bag)</th>
+                <th>ETA</th>
+                <th>Status</th>
+                <th>Actual Arrival Time</th>
+                <th>Actual Departure Time</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="table6.js"></script>
+</body>
+</html>

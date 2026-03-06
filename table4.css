@@ -1,0 +1,786 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+h2 {
+    color: white;
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+    font-size: 60px;
+}
+
+.container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+h3 {
+    color: #667eea;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.button-group {
+    margin: 20px 0;
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Bulk Order Button */
+#addBulkBtn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+#addBulkBtn:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* Bag Orders table styling (Green Theme) */
+.table-section:nth-child(2) {
+    background-color: #ecfdf5;
+}
+
+.table-section:nth-child(2) th {
+    background-color: #059669;
+}
+
+.table-section:nth-child(2) h3 {
+    color: #059669;
+}
+
+.table-section:nth-child(2) .section-header {
+    border-color: #059669;
+}
+
+/* Bag Order Button (Green) */
+#addBagBtn {
+    background: linear-gradient(135deg, #059669, #047857);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);
+}
+
+#addBagBtn:hover {
+    background: linear-gradient(135deg, #047857, #065f46);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+}
+
+/* Remove Order Button */
+.remove-btn {
+    background: linear-gradient(135deg, #64748b, #475569);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(100, 116, 139, 0.2);
+}
+
+.remove-btn:hover {
+    background: linear-gradient(135deg, #475569, #334155);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(100, 116, 139, 0.3);
+}
+
+.remove-btn:disabled {
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+.tables-container {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.table-section {
+    flex: 1;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    min-width: 0;
+}
+
+/* Bulk Orders table styling */
+.table-section:nth-child(1) {
+    background-color: #e8f4ff;
+}
+
+.table-section:nth-child(1) th {
+    background-color: #2563eb;
+}
+
+.table-section:nth-child(1) h3 {
+    color: #2563eb;
+}
+
+/* Common table styles with hover effects */
+.table-section:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9rem;   /* ✅ besar macam H3 */
+    white-space: normal;   /* 📌 bagi text boleh wrap */
+    word-wrap: break-word; /* 📌 pecahkan panjang */
+    padding: 0.6rem;
+}
+
+td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    white-space: normal;   /* 📌 bagi text boleh wrap */
+    word-wrap: break-word; /* 📌 pecahkan panjang */
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 0.4rem;
+}
+
+#bulkTable th:first-child,
+#bagTable th:first-child {
+    width: 90px;  /* column tetap */
+}
+
+tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Update section headers */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid;
+}
+
+.table-section:nth-child(1) .section-header {
+    border-color: #2563eb;
+}
+
+.table-section:nth-child(2) .section-header {
+    border-color: #059669;
+}
+
+/* Status colors for better contrast with new theme */
+.table-section:nth-child(1) .status.ready {
+    background-color: #0d9488;
+}
+
+.table-section:nth-child(1) .status.packing {
+    background-color: #0284c7;
+}
+
+.table-section:nth-child(1) .status.cooking {
+    background-color: #d97706;
+}
+
+.table-section:nth-child(1) .status.planning {
+    background-color: #4f46e5;
+}
+
+.table-section:nth-child(2) .status.completed {
+    background-color: #059669;
+}
+
+.table-section:nth-child(2) .status.processing {
+    background-color: #0891b2;
+}
+
+.table-section:nth-child(2) .status.pending {
+    background-color: #d97706;
+}
+
+/* Table Action Buttons */
+.action-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    margin-right: 0.5rem;
+    color: white;
+}
+
+/* Bulk Table Action Button */
+.table-section:nth-child(1) .action-btn.edit {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+.table-section:nth-child(1) .action-btn.edit:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* Bag Table Action Button (Green) */
+.table-section:nth-child(2) .action-btn.edit {
+    background: linear-gradient(135deg, #059669, #047857);
+    box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);
+}
+
+.table-section:nth-child(2) .action-btn.edit:hover {
+    background: linear-gradient(135deg, #047857, #065f46);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+}
+
+.table-container {
+    overflow-x: auto;
+    margin: 0 -1.5rem;
+    padding: 0 1.5rem;
+}
+
+.status {
+    padding: 4px 8px;
+    border-radius: 15px;
+    color: white;
+    font-weight: 500;
+    text-align: center;
+    display: inline-block;
+    font-size: 0.8rem;
+}
+
+/* Production Status Colors */
+.status.ready {
+    background-color: #22c55e;
+}
+
+.status.packing {
+    background-color: #3b82f6;
+}
+
+.status.cooking {
+    background-color: #f59e0b;
+}
+
+.status.planning {
+    background-color: #6366f1;
+}
+
+/* Packing Status Colors */
+.status.completed {
+    background-color: #22c55e;
+}
+
+.status.processing {
+    background-color: #3b82f6;
+}
+
+.status.pending {
+    background-color: #f59e0b;
+}
+
+/* Checkbox styles */
+.select-all, .row-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+th:first-child, td:first-child {
+    width: 40px;
+    text-align: center;
+}
+
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: black;
+    font-weight: bold;
+    background-color: rgba(0, 61, 90, 0.6);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.back-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(-5px);
+}
+
+.back-btn::before {
+    content: '←';
+    font-size: 1.2rem;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    margin: 2rem auto;
+}
+
+.modal-content h2 {
+    color: #333;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+
+.submit-btn,
+.cancel-btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.submit-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.submit-btn:hover {
+    background-color: #218838;
+}
+
+.cancel-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background-color: #c82333;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: white;
+    transition: border-color 0.3s ease;
+}
+
+.form-group select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+}
+
+.form-group select option {
+    padding: 8px;
+}
+
+.form-group select:required:invalid {
+    color: #666;
+}
+
+.form-group select option[value=""][disabled] {
+    display: none;
+}
+
+.form-group select option {
+    color: #333;
+}
+
+@media (max-width: 1200px) {
+    .tables-container {
+        flex-direction: column;
+    }
+    
+    .table-section {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 40px;
+        margin: 20px;
+    }
+
+    .container {
+        padding: 1rem;
+        width: 98%;
+    }
+    
+    .tables-container {
+        gap: 1rem;
+    }
+    
+    .table-section {
+        padding: 1rem;
+    }
+    
+    th, td {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+    
+    .button-group {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    #addBulkBtn,
+    #addBagBtn,
+    .remove-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        width: calc(50% - 5px);
+    }
+
+    .action-btn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+        margin: 1rem auto;
+    }
+} 
+
+/* === PRODUCTION STATUS === */
+.prod-complete {
+  background-color: plum;
+  color: black;
+}
+
+.prod-planning {
+  background-color: orange;
+  color: black;
+}
+
+.prod-preparing  {
+  background-color: yellow;
+  color: black;
+}
+
+.prod-ready {
+  background-color: yellowgreen;
+  color: black;
+}
+
+/* === PACKING STATUS === */
+.pack-planning {
+  background-color: orange;
+  color: black;
+}
+
+.pack-loading {
+  background-color: yellowgreen; 
+  color: black;
+}
+
+.pack-complete {
+  background-color: rgb(120, 82, 169);
+  color: black;
+}
+
+.pack-packing {
+  background-color: yellow;
+  color: black;
+}
+
+        .summary-container {
+            margin-top: 30px;
+        }
+        .summary-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .summary-table th, .summary-table td {
+            border: 1px solid black;
+            color: black;
+            padding: 8px;
+            text-align: left;
+        }
+        .summary-table th {
+            background-color: #f2f2f2;
+        }
+
+.back-summary-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    float: right;
+}
+
+.back-summary-btn::before {
+    content: '←';
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.back-summary-btn:hover {
+    background: linear-gradient(135deg, #5a6fd6, #693f96);
+    transform: translateX(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+.back-summary-btn:hover::before {
+    transform: translateX(-4px);
+}
+
+.summary-btn {
+    margin-left: 1rem;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.summary-btn::before {
+    content: '📊';
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+.summary-btn:hover {
+    background: linear-gradient(135deg, #3ab08d, #144a80);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+.summary-btn:hover::before {
+    transform: scale(1.1);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease;
+}
+
+.close-btn {
+    float: right;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detail-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.detail-table .label {
+    font-weight: bold;
+    background-color: #f5f5f5;
+    width: 40%;
+    text-align: left;
+}
+
+.date-filter {
+  display: inline-flex; /* ikut content size */
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  padding: 8px 12px; /* lebih kecil supaya tak terlalu besar */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  margin: 10px 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  width: auto; /* jangan penuh */
+}
+
+.date-filter label {
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap; /* elak label turun line */
+}
+
+.date-filter input[type="date"] {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.date-filter input[type="date"]:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+.date-filter .reset-btn {
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.date-filter .reset-btn:hover {
+  background: #e60000;
+  transform: scale(1.05);
+}
+
+
+

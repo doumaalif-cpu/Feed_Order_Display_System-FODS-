@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =========================
+       META & TITLE
+  ========================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FODS - Running Order Table</title>
+
+  <!-- =========================
+       CSS LINK
+  ========================== -->
+  <link rel="stylesheet" href="table2auto.css" />
+</head>
+<body>
+
+  <!-- =========================
+       BACK TO MAIN PAGE BUTTON
+  ========================== -->
+  <a href="table2.html" class="back-btn">Back to Production Page</a>
+
+  <!-- =========================
+       MAIN CONTAINER
+  ========================== -->
+  <div class="container">
+    <h1>Running Order</h1>
+
+    <!-- =========================
+         DATE FILTER
+    ========================== -->
+    <div class="date-filter">
+      <label for="selectDay">Select Day:</label>
+      <input type="date" id="selectDay">
+      <button id="resetDay" class="reset-btn">Reset</button>
+    </div>
+
+    <!-- 🔹 SUMMARY SECTION (LEFT + RIGHT TABLE) -->
+<div class="summary-wrapper">
+
+  <!-- 🔹 LEFT: Summary Feed -->
+  <div id="summaryFeedContainer" class="summary-feed-container">
+    <table id="summaryFeedTable" class="summary-feed-table">
+      <thead>
+        <tr>
+          <th>Summary Feed</th>
+          <th>Total Quantity (Ton)</th>
+          <th>Pallet Mill</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- 🔹 RIGHT: Actual Production Table -->
+  <div id="actualFeedContainer" class="summary-feed-container">
+    <table id="actualFeedTable" class="summary-feed-table">
+      <thead>
+        <tr>
+          <th>Fcode</th>
+          <th>ActTon</th>
+          <th>PM</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+</div>
+
+    <!-- =========================
+         TABLE SECTION (ONLY BULK)
+    ========================== -->
+    <div class="tables-container">
+
+      <!-- 🔹 BULK ORDERS TABLE -->
+      <div class="table-section">
+        <div class="section-header">
+          <h3>Bulk Orders</h3>
+        </div>
+        <div class="table-container">
+          <table id="bulkTable">
+            <thead>
+              <!-- 🔹 HEADER ROW 1 (GROUP) -->
+              <tr>
+                <th colspan="3" class="group-header">Pallet Mill A</th>
+                <th colspan="3" class="group-header">Pallet Mill B</th>
+                <th colspan="3" class="group-header">Pallet Mill C</th>
+              </tr>
+
+              <!-- 🔹 HEADER ROW 2 (SUB COLUMNS) -->
+              <tr>
+                <th>Feed Code</th>
+                <th>Run (Ton)</th>
+                <th>Total Sum (Ton)</th>
+
+                <th>Feed Code</th>
+                <th>Run (Ton)</th>
+                <th>Total Sum (Ton)</th>
+
+                <th>Feed Code</th>
+                <th>Run (Ton)</th>
+                <th>Total Sum (Ton)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+    <!-- END TABLES SECTION -->
+  </div>
+  <!-- END MAIN CONTAINER -->
+
+  <!-- =========================
+       SCRIPT
+  ========================== -->
+  <script src="table2auto.js"></script>
+</body>
+</html>

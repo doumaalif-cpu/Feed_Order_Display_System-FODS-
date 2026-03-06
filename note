@@ -1,0 +1,21 @@
+python -m uvicorn MainServer:app --reload --port 8080
+---------------------------------------------------------------
+
+1. docker pull mcr.microsoft.com/mssql/server:2022-latest                     -> install SQL Server --> Docker Desktop
+
+2. docker run -e "ACCEPT_EULA=Y" -e "SA_PASSWORD=AlifSQL@2026" -p 1433:1433 --name sql2022 -d mcr.microsoft.com/mssql/server:2022-latest-> Setup
+
+3. docker ps               -> Check container adakah SQL Server tengah running
+
+4. Masuk SSMS
+
+Server Name:  127.0.0.1,1433
+Authentication:  SQL Server Authentication
+Login:  sa
+Password:  AlifSQL@2026
+
+------------------------------------------------------------
+
+Installation Library#
+
+pip install fastapi uvicorn pydantic pytesseract Pillow pyodbc aioodbc python-dotenv python-multipart

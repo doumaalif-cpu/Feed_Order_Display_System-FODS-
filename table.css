@@ -1,0 +1,1103 @@
+/* ================================
+   GLOBAL RESET & BASE STYLES
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ================================
+   HEADINGS
+================================ */
+h2 {
+  color: white;
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 40px;
+  font-size: 60px;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+h3 {
+  color: #667eea;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+/* ================================
+   CONTAINER WRAPPER
+================================ */
+.container {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ================================
+   BUTTON GROUP (Top Buttons)
+================================ */
+.button-group {
+  margin: 20px 0;
+  display: flex;
+  gap: 15px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* ----- Bulk Order OCR Button ----- */
+#addBulkOCR {
+  background: linear-gradient(135deg, #25eb53, #1d4ed8);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+#addBulkOCR:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* ----- Bulk Order Button ----- */
+#addBulkBtn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+#addBulkBtn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* ----- Bag Order Button ----- */
+#addBagBtn {
+  background: linear-gradient(135deg, #059669, #047857);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);
+}
+#addBagBtn:hover {
+  background: linear-gradient(135deg, #047857, #065f46);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+}
+
+/* ----- Remove Order Button ----- */
+.remove-btn {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+}
+.remove-btn:hover {
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
+}
+.remove-btn:disabled {
+  background: linear-gradient(135deg, #fca5a5, #f87171);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* ----- Cancel Order Button ----- */
+.cancel-btn1 {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+}
+.cancel-btn1:hover {
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
+}
+.cancel-btn1:disabled {
+  background: linear-gradient(135deg, #fca5a5, #f87171);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* ----- Cancelled Order Effect ----- */
+.cancelled {
+  text-decoration: line-through;
+  color: gray;
+  opacity: 0.7;
+}
+.cancelled .action-btn.edit {
+  text-decoration: line-through;
+  color: gray;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ================================
+   TABLE LAYOUT
+================================ */
+.tables-container {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.table-section {
+  flex: 1;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  min-width: 0;
+}
+
+/* ----- Bulk Orders Table (Blue) ----- */
+.table-section:nth-child(1) {
+  background-color: #e8f4ff;
+}
+.table-section:nth-child(1) th {
+  background-color: #2563eb;
+}
+.table-section:nth-child(1) h3 {
+  color: #2563eb;
+}
+.table-section:nth-child(1) .section-header {
+  border-color: #2563eb;
+}
+
+/* ----- Bag Orders Table (Green) ----- */
+.table-section:nth-child(2) {
+  background-color: #ecfdf5;
+}
+.table-section:nth-child(2) th {
+  background-color: #059669;
+}
+.table-section:nth-child(2) h3 {
+  color: #059669;
+}
+.table-section:nth-child(2) .section-header {
+  border-color: #059669;
+}
+
+/* ----- Common Table Styles ----- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: auto;
+    table-layout: fixed;   /* 📌 fix width ikut container */
+}
+td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    font-weight: bold;
+    white-space: normal;   /* 📌 bagi text boleh wrap */
+    word-wrap: break-word; /* 📌 pecahkan panjang */
+    font-size: 1.0rem;
+    padding: 0.3rem;
+}
+th {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.0rem;   /* ✅ besar macam H3 */
+    white-space: normal;   /* 📌 bagi text boleh wrap */
+    word-wrap: break-word; /* 📌 pecahkan panjang */
+    padding: 0.6rem;
+}
+tr:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* ----- Section Header (Title + Buttons) ----- */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid;
+}
+
+/* ================================
+   STATUS LABELS
+================================ */
+.status {
+  padding: 4px 8px;
+  border-radius: 15px;
+  color: white;
+  font-weight: 500;
+  text-align: center;
+  display: inline-block;
+  font-size: 0.8rem;
+}
+
+/* ----- Production Status Colors ----- */
+.status.ready {
+  background-color: #22c55e;
+}
+.status.packing {
+  background-color: #3b82f6;
+}
+.status.cooking {
+  background-color: #f59e0b;
+}
+.status.planning {
+  background-color: #6366f1;
+}
+
+/* ----- Packing Status Colors ----- */
+.status.completed {
+  background-color: #22c55e;
+}
+.status.processing {
+  background-color: #3b82f6;
+}
+.status.pending {
+  background-color: #f59e0b;
+}
+
+/* ================================
+   TABLE ACTION BUTTONS
+================================ */
+.action-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  margin-right: 0.5rem;
+  color: white;
+}
+
+/* ----- Bulk Table Buttons ----- */
+.table-section:nth-child(1) .action-btn.edit {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+.table-section:nth-child(1) .action-btn.edit:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* ----- Bag Table Buttons ----- */
+.table-section:nth-child(2) .action-btn.edit {
+  background: linear-gradient(135deg, #059669, #047857);
+  box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);
+}
+.table-section:nth-child(2) .action-btn.edit:hover {
+  background: linear-gradient(135deg, #047857, #065f46);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+}
+
+/* ================================
+   CHECKBOX STYLES
+================================ */
+.select-all, .row-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+th:first-child, td:first-child {
+  width: 40px;
+  text-align: center;
+}
+
+/* ================================
+   BACK BUTTON
+================================ */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  color: black;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(0, 61, 90, 0.6);
+  transition: all 0.3s ease;
+}
+.back-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(-5px);
+}
+.back-btn::before {
+  content: '←';
+  font-size: 1.2rem;
+}
+
+/* ================================
+   MODAL FORM STYLES
+================================ */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  overflow-y: auto;
+}
+.modal-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 600px;
+  position: relative;
+  margin: 2rem auto;
+}
+.modal-content h2 {
+  color: #333;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+}
+.form-group {
+  margin-bottom: 1.5rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-weight: bold;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+.form-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+.submit-btn,
+.cancel-btn {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+.submit-btn {
+  background-color: #28a745;
+  color: white;
+}
+.submit-btn:hover {
+  background-color: #218838;
+}
+.cancel-btn {
+  background-color: #dc3545;
+  color: white;
+}
+.cancel-btn:hover {
+  background-color: #c82333;
+}
+.form-group select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: white;
+  transition: border-color 0.3s ease;
+}
+.form-group select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+}
+.form-group select option {
+  color: #333;
+}
+.form-group select:required:invalid {
+  color: #666;
+}
+.form-group select option[value=""][disabled] {
+  display: none;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+@media (max-width: 1200px) {
+  .tables-container {
+    flex-direction: column;
+  }
+  .table-section {
+    width: 100%;
+  }
+}
+@media (max-width: 768px) {
+  h2 {
+    font-size: 40px;
+    margin: 20px;
+  }
+  .container {
+    padding: 1rem;
+    width: 98%;
+  }
+  .tables-container {
+    gap: 1rem;
+  }
+  .table-section {
+    padding: 1rem;
+  }
+  th, td {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+  #addBulkBtn,
+  #addBagBtn,
+  .remove-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    width: calc(50% - 5px);
+  }
+  .action-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+  .modal-content {
+    width: 95%;
+    padding: 1.5rem;
+    margin: 1rem auto;
+  }
+}
+
+/* ================================
+   NOTIFICATION SYSTEM
+================================ */
+.notification-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: #fff;
+  color: #333;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.notification-btn:hover {
+  background-color: #f0f0f0;
+}
+.notification-btn .badge {
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 4px 8px;
+  font-size: 12px;
+  margin-left: 8px;
+}
+.notif-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  width: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+.notif-dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.notif-dropdown li {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 15px;
+}
+.notif-dropdown li:last-child {
+  border-bottom: none;
+}
+.hidden {
+  display: none;
+}
+#notifDropdown {
+  max-height: 200px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+#notifList li {
+  padding: 10px 10px;
+  border-bottom: 1px solid #eee;
+  overflow: auto;
+}
+
+/* ================================
+   DATE FILTER BAR
+================================ */
+.date-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  margin: 10px 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  width: auto;
+}
+.date-filter label {
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+.date-filter input[type="date"] {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.date-filter input[type="date"]:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+.date-filter .reset-btn {
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.date-filter .reset-btn:hover {
+  background: #e60000;
+  transform: scale(1.05);
+}
+
+/* ================================
+   CUSTOM STYLES
+================================ */
+/* Bold untuk column Number Plate */
+#bulkTable tbody td:nth-child(2),
+#bagTable tbody td:nth-child(2) {
+  font-weight: bold;
+}
+
+.print-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.print-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.print-options {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.print-options button {
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.print-options button:hover {
+  background: #f2f2f2;
+}
+
+.hidden {
+  display: none;
+}
+
+.summary-feed-btn {
+    margin-left: 10px;
+    padding: 5px 12px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.summary-feed-btn:hover {
+    background-color: #2563eb;
+}
+
+.summary-feed-container {
+    margin-top: 15px;
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.summary-feed-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    table-layout: fixed; /* pastikan lajur sama besar */
+}
+
+.summary-feed-table th,
+.summary-feed-table td {
+    width: 50%; /* 💡 dua lajur = separuh-separuh */
+    border: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    word-wrap: break-word;
+}
+
+.summary-feed-table th {
+    background-color: #e5e7eb;
+    color: #111827;
+    font-weight: bold;
+}
+
+.red-flag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 18px;
+  cursor: pointer;
+  animation: vibrateFlag 0.6s infinite;
+}
+
+@keyframes vibrateFlag {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-15deg); }
+  50%  { transform: rotate(15deg); }
+  75%  { transform: rotate(-15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+
+/* Modal background */
+.modal2 {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 2000;
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+/* Modal box */
+.modal-content2 {
+  background: #fff;
+  width: 95%;
+  max-width: 1600px;
+  margin: 50px auto;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.modal-content2 h2 {
+  color: #333;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+}
+
+/* Title */
+.modal-title2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Two column layout */
+.ocr-columns {
+  display: flex;
+  gap: 20px;
+}
+
+/* LEFT */
+.ocr-left {
+  width: 35%;
+  border-right: 2px dashed #e5e7eb;
+  padding-right: 20px;
+}
+
+/* File input */
+.file-label {
+  display: block;
+  background: #f1f5f9;
+  padding: 14px;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.file-label input {
+  display: none;
+}
+
+/* Preview */
+.ocr-preview {
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 10px;
+  display: none;
+  border: 2px solid #e5e7eb;
+}
+
+/* Buttons */
+.left-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px;
+  border: none;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn.edit {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn.submit {
+  background: #10b981;
+  color: #fff;
+}
+
+/* Disabled Submit Button */
+#ocrSubmitBtn:disabled {
+  background: #9ca3af;      /* kelabu */
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.btn.cancel {
+  background: #ef4444;
+  color: #fff;
+}
+
+/* RIGHT */
+.ocr-right {
+  width: 65%;
+}
+
+.ocr-right h3 {
+  margin-bottom: 10px;
+}
+
+/* OCR Table */
+#ocrTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;       /* ⭐ PENTING */
+  display: none;
+}
+
+/* Semua column sama saiz */
+#ocrTable th,
+#ocrTable td {
+  border: 1px solid #d1d5db;
+  padding: 6px;              /* lebih kemas */
+  text-align: center;
+  width: 25%;                /* 4 column → 25% setiap satu */
+  word-wrap: break-word;
+}
+
+/* Header */
+#ocrTable th {
+  background: #4366ac;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Body */
+#ocrTable td {
+  background: #fff;
+}
+
+/* Focus edit */
+#ocrTable td:focus {
+  outline: 2px solid #2563eb;
+}
+
+
+/* Hint */
+.hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ocr-columns {
+    flex-direction: column;
+  }
+  .ocr-left, .ocr-right {
+    width: 100%;
+    border-right: none;
+  }
+}
+
+/* 3D Buttons */
+.left-buttons .btn {
+  padding: 12px;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #fff;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 6px #999;       /* depth */
+}
+
+/* Edit Button */
+.btn.edit {
+  background: linear-gradient(145deg, #2563eb, #1e40af);
+  box-shadow: 0 6px #1d4ed8;
+}
+
+/* Submit Button */
+.btn.submit {
+  background: linear-gradient(145deg, #10b981, #047857);
+  box-shadow: 0 6px #059669;
+}
+
+/* Cancel Button */
+.btn.cancel {
+  background: linear-gradient(145deg, #ef4444, #b91c1c);
+  box-shadow: 0 6px #dc2626;
+}
+
+/* Hover Effect */
+.left-buttons .btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px #555;
+}
+
+/* Active / Clicked */
+.left-buttons .btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 4px #000000;
+}
+
+/* Disabled Submit */
+#ocrSubmitBtn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: 0 4px #888;
+}
+
+/* ================================
+   MINI REFERENCE TABLE (UNDER NOTIFICATION)
+================================ */
+.mini-reference {
+  position: absolute;
+  top: 70px;              /* 🔥 sentiasa di bawah notification button */
+  right: 20px;            /* align kanan */
+  width: 32vw;            /* ikut saiz screen */
+  max-width: 580px;       /* limit besar */
+  min-width: 220px;       /* limit kecil */
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  padding: 10px;
+  z-index: 900;
+  
+  /* 🔥 Responsive scaling */
+  font-size: clamp(9px, 0.9vw, 12px);
+  transform-origin: top right;
+}
+
+/* Responsive untuk screen kecil */
+@media (max-width: 900px) {
+  .mini-reference {
+    top: 80px;
+    right: 10px;
+    width: 45vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .mini-reference {
+    width: 55vw;
+  }
+}
+
+.mini-title {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #111827;
+  font-size: clamp(11px, 1vw, 15px);  /* 🔥 responsive */
+}
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;   /* 🔥 Paksa kolum ikut width yang kita set */
+}
+
+.mini-table th,
+.mini-table td {
+  width: 25%;
+  border: 1px solid #e5e7eb;
+  padding: 4px;
+  text-align: center;
+  font-weight: 600;
+  font-size: inherit;   /* 🔥 ikut parent responsive font */
+  box-sizing: border-box;
+  word-wrap: break-word;
+}
+
+.mini-table th {
+  background: #374151;
+  color: #ffffff;
+}
+
+/* ===== Number Plate Colors ===== */
+.np-early { background: greenyellow; }
+.np-late  { background: orange; }
+.np-delay { background: red; color: white; }
+
+/* ===== ETA Colors ===== */
+.eta-normal { background: white; }
+.eta-edit   { background: orange; }
+
+/* ===== Status Colors ===== */
+.st-planning  { background: orange; }
+.st-preparing { background: yellow; }
+.st-ready     { background: yellowgreen; }
+.st-complete  { background: plum; }
+.st-delayed   { background: gold; }
+
+/* ===== ETF Colors ===== */
+.etf-prod { background: white; }   /* biru lembut */
+.etf-feed { background: white; }   /* hijau lembut */
+
+.production-planner-btn {
+    margin-left: 10px;
+    padding: 5px 12px;
+    background-color: #10b981; /* hijau emerald */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.production-planner-btn:hover {
+    background-color: #047857;
+}
+

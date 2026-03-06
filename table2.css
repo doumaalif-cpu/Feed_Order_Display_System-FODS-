@@ -1,0 +1,843 @@
+/* ========================================
+   🌐 GLOBAL RESET & BASE STYLES
+======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ========================================
+   🏷️ HEADINGS
+======================================== */
+h1 {
+    color: #333;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+h2 {
+    color: white;
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+    font-size: 60px;
+}
+
+h3 {
+    color: #667eea;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+/* ========================================
+   📦 CONTAINER & LAYOUT
+======================================== */
+.container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    margin: 0px auto;
+}
+
+.tables-container {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.table-section {
+    flex: 1;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    min-width: 0;
+}
+
+/* ========================================
+   🔘 BUTTON GROUP
+======================================== */
+.button-group {
+    margin: 20px 0;
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* ========================================
+   📊 TABLES
+======================================== */
+/* --- Common Styles --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    table-layout: fixed;   /* 📌 fix width ikut container */
+}
+td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    font-weight: bold;
+    white-space: normal;   /* 📌 bagi text boleh wrap */
+    word-wrap: break-word; /* 📌 pecahkan panjang */
+    font-size: 1.1rem;
+    padding: 0.3rem;
+}
+th {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;   /* ✅ besar macam H3 */
+    white-space: normal;   /* 📌 bagi text boleh wrap */
+    word-wrap: break-word; /* 📌 pecahkan panjang */
+    padding: 0.5rem;
+}
+tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+#bulkTable th:first-child,
+#bagTable th:first-child {
+    width: 120px;  /* column tetap */
+}
+
+/* --- Bulk Orders Table (Blue) --- */
+.table-section:nth-child(1) {
+    background-color: #e8f4ff;
+}
+.table-section:nth-child(1) th {
+    background-color: #2563eb;
+}
+.table-section:nth-child(1) h3 {
+    color: #2563eb;
+}
+.table-section:nth-child(1) .section-header {
+    border-color: #2563eb;
+}
+
+/* --- Bag Orders Table (Green) --- */
+.table-section:nth-child(2) {
+    background-color: #ecfdf5;
+}
+.table-section:nth-child(2) th {
+    background-color: #059669;
+}
+.table-section:nth-child(2) h3 {
+    color: #059669;
+}
+.table-section:nth-child(2) .section-header {
+    border-color: #059669;
+}
+
+/* --- Section Header --- */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid;
+}
+
+/* --- Table Container --- */
+.table-container {
+    overflow-x: auto;
+    margin: 0 -1.5rem;
+    padding: 0 1.5rem;
+}
+
+/* ========================================
+   🎨 STATUS COLORS
+======================================== */
+/* --- Common --- */
+.status {
+    padding: 4px 8px;
+    border-radius: 15px;
+    color: white;
+    font-weight: 500;
+    text-align: center;
+    display: inline-block;
+    font-size: 0.8rem;
+}
+
+/* --- Row Highlight --- */
+.row-complete,
+.status-ready-row,
+tr.ready-row {
+    background-color: silver !important;
+    color: black;
+}
+
+/* Complete = Silver */
+.status-complete-row {
+  background-color: silver !important;
+  color: black;
+}
+
+/* --- Status Column (Complete) --- */
+.status-col.status-complete {
+    background: plum;
+    color: black;
+    font-weight: bold;
+}
+
+/* --- Production Status Text --- */
+.production-status-text.complete {
+    background-color: plum;
+    color: black;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* --- Production Status Dropdown --- */
+.production-status-select {
+    padding: 4px 4px;
+    font-weight: bold;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    color: #fff;
+    background-color: orange; /* default */
+    font-size: 0.9rem;
+}
+.production-status-select.planning { background-color: orange; color: black; }
+.production-status-select.preparing { background-color: yellow; color: black; }
+.production-status-select.ready { background-color: greenyellow; color: black; }
+.production-status-select.complete { background-color: plum; color: black; }
+
+/* ========================================
+   🛠️ ACTION BUTTONS
+======================================== */
+.action-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    margin-right: 0.5rem;
+    color: white;
+}
+
+/* --- Bulk Edit Button --- */
+.table-section:nth-child(1) .action-btn.edit {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+.table-section:nth-child(1) .action-btn.edit:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* --- Bag Edit Button --- */
+.table-section:nth-child(2) .action-btn.edit {
+    background: linear-gradient(135deg, #059669, #047857);
+    box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);
+}
+.table-section:nth-child(2) .action-btn.edit:hover {
+    background: linear-gradient(135deg, #047857, #065f46);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+}
+
+/* ========================================
+   ✅ CHECKBOX
+======================================== */
+.select-all, .row-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+th:first-child, td:first-child {
+    width: 40px;
+    text-align: center;
+}
+
+/* ========================================
+   ↩️ BACK BUTTON
+======================================== */
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: rgba(0, 61, 90, 0.6);
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.back-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(-5px);
+}
+.back-btn::before {
+    content: '←';
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   📌 MODAL
+======================================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    overflow-y: auto;
+}
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    margin: 2rem auto;
+}
+.modal-content h2 {
+    color: #333;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    margin-top: 0;
+}
+
+/* --- Form --- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: bold;
+}
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+.form-group select option[value=""][disabled] {
+    display: none;
+}
+
+/* --- Form Buttons --- */
+.form-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+.submit-btn,
+.cancel-btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.submit-btn {
+    background-color: #28a745;
+    color: white;
+}
+.submit-btn:hover {
+    background-color: #218838;
+}
+.cancel-btn {
+    background-color: #dc3545;
+    color: white;
+}
+.cancel-btn:hover {
+    background-color: #c82333;
+}
+
+/* ========================================
+   🔔 NOTIFICATIONS
+======================================== */
+.notification-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: #fff;
+  color: #333;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.notification-btn:hover {
+  background-color: #f0f0f0;
+}
+.notification-btn .badge {
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 4px 8px;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+/* --- Dropdown --- */
+.notif-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  width: 350px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  z-index: 1000;
+  border-bottom: 1px solid #eee;
+}
+.notif-dropdown, .notif-dropdown * {
+  font-size: 16px !important;
+  font-weight: normal !important;
+  color: #333;
+}
+.notif-item {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+}
+.notif-item:last-child {
+  border-bottom: none;
+}
+
+/* --- Notification Status Colors --- */
+.notif-planning { background-color: orange; color: #000; }
+.notif-preparing { background-color: yellow; color: #000; }
+.notif-ready { background-color: greenyellow; color: #000; }
+.notif-item.notif-complete {
+  background: plum;
+  color: black;
+  font-weight: bold;
+}
+
+.notif-edit {
+  background: #fff3cd;
+  color: #856404;
+  font-weight: bold;
+}
+
+/* ========================================
+   📅 DATE FILTER
+======================================== */
+.date-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  margin: 10px 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  width: auto;
+}
+.date-filter label {
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+.date-filter input[type="date"] {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.date-filter input[type="date"]:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+.date-filter .reset-btn {
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.date-filter .reset-btn:hover {
+  background: #e60000;
+  transform: scale(1.05);
+}
+
+/* ========================================
+   ⚠️ NOTICE LABEL (Vibrate Animation)
+======================================== */
+.notice-label {
+  color: red;
+  font-weight: bold;
+  animation: vibratePulse 0.6s infinite;
+  margin-right: 6px;
+  display: inline-block;
+  text-shadow: 0 0 5px rgba(255, 0, 0, 0.6);
+}
+@keyframes vibratePulse {
+  0% { transform: scale(1) translateX(0); }
+  20% { transform: scale(1.1) translateX(-1px); }
+  40% { transform: scale(1.1) translateX(1px); }
+  60% { transform: scale(1.1) translateX(-1px); }
+  80% { transform: scale(1.1) translateX(1px); }
+  100% { transform: scale(1) translateX(0); }
+}
+
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+@media (max-width: 1200px) {
+    .tables-container { flex-direction: column; }
+    .table-section { width: 100%; }
+}
+@media (max-width: 768px) {
+    h2 { font-size: 40px; margin: 20px; }
+    .container { padding: 1rem; width: 98%; }
+    .tables-container { gap: 1rem; }
+    .table-section { padding: 1rem; }
+    th, td { padding: 0.5rem; font-size: 0.85rem; }
+    .button-group { flex-wrap: wrap; gap: 10px; }
+    #addBulkBtn, #addBagBtn, .remove-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        width: calc(50% - 5px);
+    }
+    .action-btn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+        margin: 1rem auto;
+    }
+}
+
+/* Cancel Row Styling */
+.status-cancel-row td {
+  background: #ffe5e5 !important;
+  color: #a00 !important;
+}
+
+.status-col.status-cancel {
+  font-weight: bold;
+  color: red;
+}
+
+.summary-feed-btn {
+    margin-left: 10px;
+    padding: 5px 12px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.summary-feed-btn:hover {
+    background-color: #2563eb;
+}
+
+.summary-feed-container {
+    margin-top: 15px;
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.summary-feed-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    table-layout: fixed; /* pastikan lajur sama besar */
+}
+
+.summary-feed-table th,
+.summary-feed-table td {
+    width: 50%; /* 💡 dua lajur = separuh-separuh */
+    border: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    word-wrap: break-word;
+}
+
+.summary-feed-table th {
+    background-color: #e5e7eb;
+    color: #111827;
+    font-weight: bold;
+}
+
+/* 🎯 General Dropdown Style */
+.table-container select {
+  padding: 10px 4px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  max-width: 100px;
+}
+
+/* Hover & Focus Effect */
+.table-container select:hover {
+  border-color: #888;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+.table-container select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 6px rgba(0,123,255,0.3);
+}
+
+/* 🟦 Loading Area Dropdown */
+.table-container td select[onchange^="updateLoadingArea"] {
+  background-color: #e6f0ff;  /* biru lembut */
+  border: 1px solid #80bdff;
+  font-weight: 600;
+}
+
+/* 🟩 Bin Dropdown */
+.table-container td select[onchange^="updateBin"] {
+  background-color: #eafbea;  /* hijau lembut */
+  border: 1px solid #5cb85c;
+  font-weight: 600;
+}
+
+/* Custom Input bila pilih Bin = custom */
+.table-container td input[type="text"] {
+  margin-top: 5px;
+  padding: 6px 1px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 90px;
+  transition: all 0.2s;
+}
+
+.table-container td input[type="text"]:focus {
+  outline: none;
+  border-color: #28a745;
+  box-shadow: 0 0 5px rgba(40,167,69,0.3);
+}
+
+.etf-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* jarak sikit */
+  align-items: stretch; /* bagi anak ikut full width */
+}
+
+.etf-cell input {
+  padding: 4px 1px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 13px;
+  width: 100%;        /* ✅ ikut column */
+  max-width: 100%;    /* ✅ jangan lebih */
+  box-sizing: border-box;
+}
+
+.cancelled-text {
+  text-decoration: line-through;
+  color: #888; /* kelabu */
+}
+
+.red-flag {
+  cursor: pointer;
+  margin-left: 8px;
+  font-size: 16px;
+  color: red;
+}
+.red-flag:hover {
+  transform: scale(1.2);
+}
+
+.redflag-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.redflag-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 300px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.redflag-content h3 {
+  margin-top: 0;
+}
+.redflag-content button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.redflag-content #redflagOkBtn {
+  background: red;
+  color: white;
+}
+.redflag-content #redflagCancelBtn {
+  background: #ccc;
+}
+
+/* ================================
+   MINI REFERENCE TABLE (UNDER NOTIFICATION)
+================================ */
+.mini-reference {
+  position: absolute;
+  top: 70px;              /* 🔥 sentiasa di bawah notification button */
+  right: 20px;            /* align kanan */
+  width: 32vw;            /* ikut saiz screen */
+  max-width: 580px;       /* limit besar */
+  min-width: 220px;       /* limit kecil */
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  padding: 10px;
+  z-index: 900;
+  
+  /* 🔥 Responsive scaling */
+  font-size: clamp(9px, 0.9vw, 12px);
+  transform-origin: top right;
+}
+
+/* Responsive untuk screen kecil */
+@media (max-width: 900px) {
+  .mini-reference {
+    top: 80px;
+    right: 10px;
+    width: 45vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .mini-reference {
+    width: 55vw;
+  }
+}
+
+.mini-title {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #111827;
+  font-size: clamp(11px, 1vw, 15px);  /* 🔥 responsive */
+}
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;   /* 🔥 Paksa kolum ikut width yang kita set */
+}
+
+.mini-table th,
+.mini-table td {
+  width: 25%;
+  border: 1px solid #e5e7eb;
+  padding: 4px;
+  text-align: center;
+  font-weight: 600;
+  font-size: inherit;   /* 🔥 ikut parent responsive font */
+  box-sizing: border-box;
+  word-wrap: break-word;
+}
+
+.mini-table th {
+  background: #374151;
+  color: #ffffff;
+}
+
+/* ===== Number Plate Colors ===== */
+.np-early { background: greenyellow; }
+.np-late  { background: orange; }
+.np-delay { background: red; color: white; }
+
+/* ===== ETA Colors ===== */
+.eta-normal { background: white; }
+.eta-edit   { background: orange; }
+
+/* ===== Status Colors ===== */
+.st-planning  { background: orange; }
+.st-preparing { background: yellow; }
+.st-ready     { background: yellowgreen; }
+.st-complete  { background: plum; }
+.st-delayed   { background: gold; }
+
+/* ===== ETF Colors ===== */
+.etf-prod { background: white; }   /* biru lembut */
+.etf-feed { background: white; }   /* hijau lembut */
+
+.production-planner-btn {
+    padding: 5px 10px;
+    margin-left: 10px;
+    background-color: #4CAF50; /* warna hijau */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.production-planner-btn:hover {
+    background-color: #45a049;
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FODS - Login Production</title>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="Login3.css">
+
+  <!-- Font Awesome -->
+  <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Back Button -->
+    <a href="MainPage.html" class="back-button">
+      <i class="fas fa-arrow-left"></i> Back to Main Page
+    </a>
+
+    <!-- Login Box -->
+    <div class="login-box">
+      <div class="form-container" id="loginContainer">
+        
+        <!-- Header -->
+        <div class="login-header">
+          <h2>FEED ORDER DISPLAY SYSTEM (FODS)</h2>
+          <p>Production</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" autocomplete="off">
+          
+          <!-- Dummy fields (elak Google autofill) -->
+          <input type="text" style="display:none" autocomplete="username">
+          <input type="password" style="display:none" autocomplete="new-password">
+
+          <!-- Username -->
+          <div class="input-group">
+            <div class="input-field username-wrapper">
+              <i class="fas fa-user"></i>
+              <input 
+                type="text" 
+                id="loginUsername" 
+                name="user_field"
+                placeholder="Username" 
+                autocomplete="off" 
+                required>
+              <!-- Username dropdown suggestions -->
+              <div id="usernameSuggestions" class="suggestions-box"></div>
+            </div>
+
+            <!-- Password -->
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input 
+                type="password" 
+                id="loginPassword" 
+                name="pass_field"
+                placeholder="Password" 
+                autocomplete="new-password" 
+                required>
+              <i class="fas fa-eye-slash toggle-password" 
+                 onclick="togglePassword('loginPassword')"></i>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="login-btn">Sign In</button>
+
+          <!-- Error Message -->
+          <div id="loginError" class="error-message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="Login3.js"></script>
+</body>
+</html>

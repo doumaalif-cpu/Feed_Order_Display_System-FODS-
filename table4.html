@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FODS - Dashboard</title>
+    <link rel="stylesheet" href="table4.css">
+</head>
+<body>
+    <a href="DashCard.html" class="back-btn">Back to Suggestion Page</a>
+    
+    <div class="container">
+        <h1>
+            Data Table Dashboard
+            <button class="summary-btn" onclick="showSummary()">Summary</button>
+        </h1>
+
+                <!-- 🔹 Select Day -->
+    <div class="date-filter">
+      <label for="selectDay">Select Day:</label>
+      <input type="date" id="selectDay">
+      <button id="resetDay" class="reset-btn">Reset</button>
+    </div>
+
+        <!-- Full Tables -->
+        <div id="fullTables" class="tables-container">
+            <!-- Bulk Table -->
+            <div class="table-section">
+                <div class="section-header">
+                    <h3>Bulk Orders</h3>
+                </div>
+                <div class="table-container">
+                    <table id="bulkTable">
+                        <thead>
+                            <tr>
+                                <th>Number Plate</th>
+                                <th>Feed Code</th>
+                                <th>Quantity (Ton)</th>
+                                <th>ETA</th>
+                                <th>Actual Arrival Time</th>
+                                <th>Actual Departure Time</th>
+                                <th>Production Status</th>
+                                <th>Packing Status</th>
+                                <th>Loading Area</th>
+                                <th>Loading Time</th>
+                                <th>Bin</th>
+                                <th>ETF</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bag Table -->
+            <div class="table-section">
+                <div class="section-header">
+                    <h3>Bag Orders</h3>
+                </div>
+                <div class="table-container">
+                    <table id="bagTable">
+                        <thead>
+                            <tr>
+                                <th>Number Plate</th>
+                                <th>Feed Code</th>
+                                <th>Quantity (Bag)</th>
+                                <th>ETA</th>
+                                <th>Actual Arrival Time</th>
+                                <th>Actual Departure Time</th>
+                                <th>Production Status</th>
+                                <th>Packing Status</th>
+                                <th>Loading Area</th>
+                                <th>Loading Time</th>
+                                <th>Bin</th>
+                                <th>ETF</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+<!-- Summary View -->
+<div id="summarySection" class="summary-container" style="display:none;">
+    <button class="back-summary-btn" onclick="backToFull()">Back</button>
+    <h3>Summary View</h3>
+
+    <div style="display: flex; gap: 20px; align-items: flex-start;">
+        <!-- Bulk Summary -->
+        <div style="flex: 1;">
+            <h4>Bulk Orders</h4><br>
+            <table class="summary-table" id="summaryBulk">
+                <thead>
+                    <tr>
+                        <th>Number Plate</th>
+                        <th>ETA</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Bag Summary + Status Colour Table -->
+            <div style="flex: 1;">
+                <h4>Bag Orders</h4><br>
+                <table class="summary-table" id="summaryBag">
+                    <thead>
+                        <tr>
+                            <th>Number Plate</th>
+                            <th>ETA</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- Status Colour Table -->
+            <div id="statusColourRef" style="flex: 1;">
+                <h4>Status Colour Reference</h4><br>
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Bulk</th>
+                            <th>Colour</th>
+                            <th>Bag</th>
+                            <th>Colour</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Planning (Production)</td>
+                            <td style="background-color:orange;"></td>
+                            <td>Planning (Production)</td>
+                            <td style="background-color:orange;"></td>
+                        </tr>
+                        <tr>
+                            <td>Preparing (Production)</td>
+                            <td style="background-color:yellow;"></td>
+                            <td>Preparing (Production)</td>
+                            <td style="background-color:yellow;"></td>
+                        </tr>
+                        <tr>
+                            <td>Ready (Production)</td>
+                            <td style="background-color:yellowgreen;"></td>
+                            <td>Ready (Production)</td>
+                            <td style="background-color:yellowgreen;"></td>
+                        </tr>
+                        <tr>
+                            <td>Planning (Packing)</td>
+                            <td style="background-color:rgb(0, 123, 189);"></td>
+                            <td>Planning (Packing)</td>
+                            <td style="background-color:rgb(0, 123, 189);"></td>
+                        </tr>
+                        <tr>
+                            <td>Loading (Packing)</td>
+                            <td style="background-color:green;"></td>
+                            <td>Packing (Packing)</td>
+                            <td style="background-color:paleturquoise;"></td>
+                        </tr>
+                        <tr>
+                            <td>Complete (Packing)</td>
+                            <td style="background-color:rgb(120, 82, 169);"></td>
+                            <td>Loading (Packing)</td>
+                            <td style="background-color:green;"></td>
+                        </tr>
+                        <tr>
+                            <td>Complete (Weight Bridge)</td>
+                            <td style="background-color:plum;"></td>
+                            <td>Complete (Packing)</td>
+                            <td style="background-color:rgb(120, 82, 169);"></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td>Complete (Weight Bridge)</td>
+                            <td style="background-color:plum;"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Detail -->
+<div id="orderDetailModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Order Details</h2>
+        <div id="orderDetailContent"></div>
+    </div>
+</div>
+
+    <script src="table4.js"></script>
+</body>
+</html>

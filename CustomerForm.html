@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FODS - Customer Registration</title>
+    <link rel="stylesheet" href="form.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <a href="UserCustomer.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+        <div class="form-box">
+            <div class="form-header">
+                <h2>Customer Registration</h2>
+            </div>
+            <form id="registerForm">
+                <div class="input-field">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-users"></i>
+                    <input type="text" id="teamName" placeholder="Team Name" required>
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <i class="fas fa-eye-slash toggle-password" onclick="togglePassword('password')"></i>
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                    <i class="fas fa-eye-slash toggle-password" onclick="togglePassword('confirmPassword')"></i>
+                </div>
+                <button type="submit" class="register-btn">Register</button>
+                <div id="errorMessage" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+    <script src="form.js"></script>
+</body>
+</html> 

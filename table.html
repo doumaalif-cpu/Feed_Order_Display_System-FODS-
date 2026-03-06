@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ================================
+       META & TITLE
+  ================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FODS - Sales Table</title>
+
+  <!-- ================================
+       CSS FILE
+  ================================== -->
+  <link rel="stylesheet" href="table.css">
+</head>
+<body>
+  <!-- ================================
+       BACK TO MAIN PAGE BUTTON
+  ================================== -->
+  <a href="MainPage.html" class="back-btn">Back to Main Page</a>
+
+  <!-- ================================
+       NOTIFICATION SYSTEM
+  ================================== -->
+  <button id="notificationBtn" class="notification-btn">
+    🔔 Notifications <span class="badge" id="notifCount">0</span>
+  </button>
+  <div id="notifDropdown" class="notif-dropdown hidden">
+    <ul id="notifList"></ul>
+  </div>
+
+  <!-- ================================
+     MINI REFERENCE TABLE (BOTTOM RIGHT)
+================================== -->
+<div class="mini-reference">
+  <div class="mini-title">Reference</div>
+  <table class="mini-table">
+    <thead>
+      <tr>
+        <th>Number Plate</th>
+        <th>ETA</th>
+        <th>Status</th>
+        <th>ETF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="np-early">Lorry Arrive Early</td>
+        <td class="eta-normal">No Edit</td>
+        <td class="st-planning">Planning</td>
+        <td class="etf-prod">Production Estimate</td>
+      </tr>
+      <tr>
+        <td class="np-late">Lorry Arrive Late</td>
+        <td class="eta-edit">Edit Date/Time</td>
+        <td class="st-preparing">Preparing</td>
+        <td class="etf-feed">Feed Finish</td>
+      </tr>
+      <tr>
+        <td class="np-delay">Lorry Delay</td>
+        <td></td>
+        <td class="st-ready">Ready</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td class="st-complete">Complete</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td class="st-delayed">Delayed</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <!-- ================================
+       MAIN CONTAINER
+  ================================== -->
+  <div class="container">
+    <h1>Data Table Sales</h1>
+
+<!-- 🔹 DATE FILTER (Select Day + Reset + Print Options) -->
+<div class="date-filter">
+  <label for="selectDay">Select Day:</label>
+  <input type="date" id="selectDay">
+  <button id="resetDay" class="reset-btn">Reset</button>
+
+  <div class="print-dropdown">
+    <button class="print-btn">🖨️ Export</button>
+    <div class="print-options hidden" id="printOptions">
+      <button id="printToPrinter">🖨️ Pdf</button>
+      <button id="exportExcel">📊 Excel</button>
+    </div>
+  </div>
+
+  <!-- 🔹 FILTER FEED CODE -->
+  <label for="feedFilter">Feed:</label>
+  <select id="feedFilter">
+    <option value="all">All</option>
+  </select>
+<!-- 🔹 Butang baru Summary Feed -->
+    <!-- 🔹 Butang Summary Feed -->
+<button id="summaryFeedBtn" class="summary-feed-btn">Summary View</button>
+
+<!-- 🔹 Butang Production Planner -->
+<a href="table1auto.html" class="production-planner-btn">
+  Production Planner
+</a>
+</div>
+
+<!-- 🔹 Table Summary Feed (disembunyikan awal) -->
+<div id="summaryFeedContainer" class="summary-feed-container" style="display: none;">
+    <table id="summaryFeedTable" class="summary-feed-table">
+        <thead>
+            <tr>
+                <th>Summary Feed</th>
+                <th>Total Quantity (Ton)</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+    <!-- 🔹 ACTION BUTTONS (Bulk / Bag / Remove / Cancel) -->
+    <div class="button-group">
+      <button id="addBulkOCR" class="add-btn">Insert</button>
+      <button id="addBulkBtn" class="add-btn">Add New Order Bulk</button>
+      <button id="addBagBtn" class="add-btn">Add New Order Bag</button>
+      <button id="removeOrderBtn" class="remove-btn">Remove Order</button>
+      <button id="cancelOrderBtn" class="cancel-btn1" disabled>Cancel Order</button>
+    </div>
+
+    <!-- ================================
+         TABLES SECTION (Bulk & Bag)
+    ================================== -->
+    <div class="tables-container">
+      
+      <!-- 🔹 BULK ORDERS TABLE -->
+      <div class="table-section">
+        <div class="section-header">
+          <h3>Bulk Orders</h3>
+        </div>
+        <div class="table-container">
+          <table id="bulkTable">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="bulkSelectAll" class="select-all"></th>
+                <th>Number Plate</th>
+                <th>Feed Code</th>
+                <th>Quantity (Ton)</th>
+                <th>ETA</th>
+                <th>Actions</th>
+                <tfoot></tfoot>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 🔹 BAG ORDERS TABLE -->
+      <div class="table-section">
+        <div class="section-header">
+          <h3>Bag Orders</h3>
+        </div>
+        <div class="table-container">
+          <table id="bagTable">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="bagSelectAll" class="select-all"></th>
+                <th>Number Plate</th>
+                <th>Feed Code</th>
+                <th>Quantity (Bag)</th>
+                <th>ETA</th>
+                <th>Actions</th>
+                <tfoot></tfoot>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div> <!-- end .tables-container -->
+  </div> <!-- end .container -->
+
+<!-- OCR INSERT MODAL -->
+<div id="ocrModal" class="modal2">
+  <div class="modal-content2 ocr-layout">
+
+    <h2 class="modal-title2">OCR Form</h2>
+
+    <div class="ocr-columns">
+
+      <!-- ================= LEFT FORM ================= -->
+      <div class="ocr-left">
+
+        <label class="file-label">
+          Choose File
+          <p class="hint">📋 You can paste image here (Ctrl + V)</p>
+          <input type="file" id="ocrImageInput" accept="image/*">
+        </label>
+
+        <img id="ocrPreview" class="ocr-preview">
+
+        <div class="left-buttons">
+          <button id="ocrEditBtn" class="btn edit">Edit</button>
+          <button id="ocrSubmitBtn" class="btn submit">Submit</button>
+          <button id="ocrCancelBtn" class="btn cancel">Cancel</button>
+        </div>
+
+      </div>
+
+      <!-- ================= RIGHT FORM ================= -->
+      <div class="ocr-right">
+
+        <h3>Edit OCR Result</h3>
+
+        <table id="ocrTable">
+          <thead>
+            <tr>
+              <th>Number Plate</th>
+              <th>Feed</th>
+              <th>Quantity</th>
+              <th>ETA</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <p class="hint">
+          ✏️ Please click "Edit" button to check & edit order
+        </p>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+  <!-- ================================
+       MODAL FORM: ADD NEW ORDER
+  ================================== -->
+  <div id="addOrderModal" class="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle">Add New Order</h2>
+      <form id="addOrderForm">
+        
+        <!-- Order type (hidden: bulk/bag) -->
+        <input type="hidden" id="orderType" value="bulk">
+
+        <!-- Number Plate -->
+        <div class="form-group">
+          <label>Number Plate:</label>
+          <input type="text" id="numberPlate" list="numberPlateList" required />
+          <datalist id="numberPlateList"></datalist>
+        </div>
+
+        <!-- Feed Code -->
+        <div class="form-group">
+          <label>Feed Code:</label>
+          <input type="text" id="productionName" list="productNameList" required />
+          <datalist id="productNameList"></datalist>
+        </div>
+
+        <!-- Quantity -->
+        <div class="form-group">
+          <label for="quantity">Quantity:</label>
+          <input type="text" id="quantity" required>
+        </div>
+
+        <!-- ETA -->
+        <div class="form-group">
+          <label for="eta">ETA:</label>
+          <input type="datetime-local" id="eta" required>
+        </div>
+
+        <!-- Form Buttons -->
+        <div class="form-buttons">
+          <button type="submit" class="submit-btn">Add Order</button>
+          <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================
+       JAVASCRIPT FILE
+  ================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="table.js"></script>
+</body>
+</html>

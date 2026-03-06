@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FODS - Dashboard</title>
+    <link rel="stylesheet" href="table5.css">
+</head>
+<body>
+    <a href="DashCard.html" class="back-btn">Back to Suggestion Page</a>
+
+    <div class="container">
+
+        <h1>CP Malaysia</h1>
+
+        <div class="tables-container">
+            <!-- Bulk Table -->
+            <div class="table-section">
+                <div class="section-header">
+                    <h3>Bulk Orders</h3>
+                </div>
+                <div class="table-container">
+                    <table id="bulkTable">
+                        <thead>
+                            <tr>
+                                <th>Number Plate</th>
+                                <th>Feed Code</th>
+                                <th>Quantity (Ton)</th>
+                                <th>ETA</th>
+                                <th>Status</th>
+                                <th>ETF</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bag Table -->
+            <div class="table-section">
+                <div class="section-header">
+                    <h3>Bag Orders</h3>
+                </div>
+                <div class="table-container">
+                    <table id="bagTable">
+                        <thead>
+                            <tr>
+                                <th>Number Plate</th>
+                                <th>Feed Code</th>
+                                <th>Quantity (Bag)</th>
+                                <th>ETA</th>
+                                <th>Status</th>
+                                <th>ETF</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="table5.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FODS - User Registration</title>
+    <link rel="stylesheet" href="UserForm.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <a href="UserCustomer.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+        <div class="form-box">
+            <div class="form-header">
+                <h2>User Registration</h2>
+            </div>
+            <form id="registerForm">
+                <div class="input-field">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" required autocomplete="off" autocorrect="off" spellcheck="false">
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-users"></i>
+                <select id="teamName" required>
+                    <option value="" disabled selected>Select Team</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Production">Production</option>
+                    <option value="Packing">Packing</option>
+                    <option value="WeightBridge">Weight Bridge</option>
+                    <option value="Admin">Admin</option>
+                </select>
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required autocomplete="off" autocorrect="off" spellcheck="false">
+                    <i class="fas fa-eye-slash toggle-password" onclick="togglePassword('password')"></i>
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required autocomplete="off" autocorrect="off" spellcheck="false">
+                    <i class="fas fa-eye-slash toggle-password" onclick="togglePassword('confirmPassword')"></i>
+                </div>
+                <button type="submit" class="register-btn">Register</button>
+                <div id="errorMessage" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+    <script src="UserForm.js"></script>
+</body>
+</html> 

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =========================
+       META & TITLE
+  ========================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FODS - Production Table</title>
+
+  <!-- =========================
+       CSS LINK
+  ========================== -->
+  <link rel="stylesheet" href="table2.css" />
+</head>
+<body>
+
+  <!-- =========================
+       BACK TO MAIN PAGE BUTTON
+  ========================== -->
+  <a href="MainPage.html" class="back-btn">Back to Main Page</a>
+
+  <!-- =========================
+       NOTIFICATIONS BUTTON
+  ========================== -->
+  <button id="notificationBtn2" class="notification-btn">
+    🔔 Notifications <span class="badge" id="notifCount2">0</span>
+  </button>
+  <div id="notifDropdown" class="notif-dropdown hidden" style="display: none;"></div>
+
+  <!-- ================================
+     MINI REFERENCE TABLE (BOTTOM RIGHT)
+================================== -->
+<div class="mini-reference">
+  <div class="mini-title">Reference</div>
+  <table class="mini-table">
+    <thead>
+      <tr>
+        <th>Number Plate</th>
+        <th>ETA</th>
+        <th>Status</th>
+        <th>ETF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="np-early">Lorry Arrive Early</td>
+        <td class="eta-normal">No Edit</td>
+        <td class="st-planning">Planning</td>
+        <td class="etf-prod">Production Estimate</td>
+      </tr>
+      <tr>
+        <td class="np-late">Lorry Arrive Late</td>
+        <td class="eta-edit">Edit Date/Time</td>
+        <td class="st-preparing">Preparing</td>
+        <td class="etf-feed">Feed Finish</td>
+      </tr>
+      <tr>
+        <td class="np-delay">Lorry Delay</td>
+        <td></td>
+        <td class="st-ready">Ready</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td class="st-complete">Complete</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td class="st-delayed">Delayed</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <!-- =========================
+       MAIN CONTAINER
+  ========================== -->
+  <div class="container">
+    <h1>Data Table Production</h1>
+
+    <!-- =========================
+         DATE FILTER
+    ========================== -->
+    <div class="date-filter">
+      <label for="selectDay">Select Day:</label>
+      <input type="date" id="selectDay">
+      <button id="resetDay" class="reset-btn">Reset</button>
+
+      <!-- 🔹 FILTER FEED CODE -->
+  <label for="feedFilter">Feed:</label>
+  <select id="feedFilter" onchange="applyFeedFilter()">
+    <option value="all">All</option>
+  </select>
+<!-- 🔹 Butang baru Summary Feed -->
+    <button id="summaryFeedBtn" class="summary-feed-btn">Summary View</button>
+    <button id="productionPlannerBtn" class="production-planner-btn" onclick="location.href='table2auto.html'">Production Planner</button>
+    </div>
+
+    <!-- 🔹 Table Summary Feed (disembunyikan awal) -->
+<div id="summaryFeedContainer" class="summary-feed-container" style="display: none;">
+    <table id="summaryFeedTable" class="summary-feed-table">
+        <thead>
+            <tr>
+                <th>Summary Feed</th>
+                <th>Total Quantity (Ton)</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+    <!-- =========================
+         TABLES SECTION
+    ========================== -->
+    <div class="tables-container">
+
+      <!-- 🔹 BULK ORDERS TABLE -->
+      <div class="table-section">
+        <div class="section-header">
+          <h3>Bulk Orders</h3>
+        </div>
+        <div class="table-container">
+          <table id="bulkTable">
+            <thead>
+              <tr>
+                <th>Number Plate</th>
+                <th>Feed Code</th>
+                <th>Quantity (Ton)</th>
+                <th>ETA</th>
+                <th>Production Status</th>
+                <th>Bin</th>
+                <th>ETF</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 🔹 BAG ORDERS TABLE -->
+      <div class="table-section">
+        <div class="section-header">
+          <h3>Bag Orders</h3>
+        </div>
+        <div class="table-container">
+          <table id="bagTable">
+            <thead>
+              <tr>
+                <th>Number Plate</th>
+                <th>Feed Code</th>
+                <th>Quantity (Bag)</th>
+                <th>ETA</th>
+                <th>Production Status</th>
+                <th>Loading Area</th>
+                <th>Bin</th>
+                <th>ETF</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- END TABLES SECTION -->
+
+  </div>
+  <!-- END MAIN CONTAINER -->
+
+  <!-- =========================
+       EDIT MODAL
+  ========================== -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h2>Edit Order</h2>
+      <form id="editForm">
+        
+        <!-- Hidden Number Plate -->
+        <input type="hidden" id="editNumberPlate">
+
+        <!-- Loading Area -->
+        <div class="form-group">
+          <label>Loading Area:</label>
+          <select id="editLoadingArea"></select>
+        </div>
+
+        <!-- Bin Selection -->
+        <div class="form-group">
+          <label>Bin:</label>
+          <select id="editBin" onchange="toggleCustomBinInput()">
+            <option value="">Select Bin</option>
+            <script>
+              for (let i = 1; i <= 30; i++) {
+                document.write(`<option value="FF${i}">FF${i}</option>`);
+              }
+            </script>
+            <option value="custom">Custom...</option>
+          </select>
+          <input 
+            type="text" 
+            id="customBinInput" 
+            placeholder="e.g. FF19-FF21-..." 
+            style="display:none; margin-top:5px;"
+          />
+        </div>
+
+        <!-- Form Buttons -->
+        <div class="form-buttons">
+          <button type="submit" class="submit-btn">Update Order</button>
+          <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- END EDIT MODAL -->
+
+  <!-- =========================
+       SCRIPT
+  ========================== -->
+  <script src="table2.js"></script>
+</body>
+</html>
